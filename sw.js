@@ -1,6 +1,6 @@
 /* Munchy ohne Internet: Beim ersten Öffnen wandern alle Dateien ins Gerät, danach startet das Spiel von dort.
    Eine neue Fassung wird im Hintergrund geholt, überschreibt die alte und gilt ab dem nächsten Start. */
-const VERSION = '51f6cc17e59e', NAME = 'munchy-neon-adventure-app', FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = '6a3fffc5421c', NAME = 'munchy-neon-adventure-app', FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const find = q => caches.open(NAME).then(c => c.match(q, { ignoreSearch: true }));
 /* Alles oder nichts: Gespeichert wird erst, wenn jede Datei da ist und die Seite wirklich zu dieser Fassung gehört.
    Kurz nach einer Änderung liefert ein Server manchmal noch die alte Seite – dann klappt es beim nächsten Start. */
