@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  MUNCHY – Neon Adventure (Fassung für iPhone und iPad, Kennung 6a3fffc5421c)
+  MUNCHY – Neon Adventure (Fassung für iPhone und iPad, Kennung 64de180157b0)
   Keine Werbung, kein Tracking. Nach dem ersten Öffnen läuft alles ohne Internet.
 -->
 <html lang="de">
@@ -5743,7 +5743,7 @@ const SCREENS = {
     const imp = el('input'); imp.type = 'file'; if (!Fit.ios) imp.accept = '.json,application/json'; imp.style.display = 'none'; imp.onchange = () => { const f = imp.files && imp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => Main.importText(String(r.result)); r.onerror = () => Ui.note('Die Datei konnte nicht gelesen werden.'); r.readAsText(f); imp.value = ''; };
     return [head('Einstellungen', false), el('div', 'body sets flow',
       el('div', 'panel set', el('h2', '', 'Ton'), sound('Musik', 'music'), sound('Geräusche', 'sfx'), canTalk ? row('Tipps vorlesen', 'Für alle, die noch nicht lesen', toggle(q.voice, 'Tipps vorlesen', v => { q.voice = v; if (v && q.mute) q.mute = q.music = q.sfx = false; put(); if (v) Main.say('Hallo! Ich lese dir jetzt die Tipps vor.'); })) : null, el('h2', '', 'Bild und Steuerung'), row('Bildschirm-Tasten', Fit.touch ? 'Ein Steuerkreuz statt Wischen' : 'Steuern per Klick oder Finger', toggle(q.touch, 'Bildschirm-Tasten', v => { q.touch = v; put(); })), row('Ruhige Effekte', 'Weniger Wackeln und Blitzen', toggle(q.calm, 'Ruhige Effekte', v => { q.calm = v; put(); })), row('Grafik', '', seg([['auto', 'Auto'], ['high', 'Hoch'], ['low', 'Sparsam']], q.quality, v => { q.quality = v; put(); Main.resize(); }))),
-      el('div', 'panel set', el('h2', '', 'Namen'), row('Spieler 1', '', nameField('name')), row('Spieler 2', '', nameField('name2')), el('h2', '', 'Spielstand'), el('p', 'ver', ((typeof Probe !== 'undefined' ? Probe.ref : Save.ok) ? 'Alles wird automatisch gespeichert. ' : '') + 'Mit einer Datei kannst du deinen Spielstand sichern oder auf ein anderes Gerät mitnehmen.'), el('div', 'btns', btn('Sichern', { cls: 'cyan', icon: 'down', is: 2.1, act: () => Main.exportFile() }), btn('Laden', { cls: 'violet', icon: 'up', is: 2.1, act: () => (Fit.touch ? Ui.loader(() => imp.click()) : imp.click()) }), btn('Löschen', { cls: 'red', icon: 'bin', is: 2.1, act: () => Ui.ask('Alles löschen?', 'Sterne, Figuren, Rekorde und Erfolge sind dann weg.', 'Behalten', 'Alles löschen', () => { Save.reset(); Main.apply(); Ui.show('settings', null, true); Ui.note('Der Spielstand wurde gelöscht.'); }) })), imp, Save.ok || (typeof Probe !== 'undefined' && Probe.ref) ? el('p', 'ver', typeof Probe !== 'undefined' ? 'Private Seite bei Claude. Ohne Werbung, ohne Käufe. Fassung ' + Probe.NR + '.' : 'Ohne Werbung, ohne Käufe, ohne Internet.' + (typeof Web !== 'undefined' ? ' Fassung ' + Web.NR + '.' : '')) : el('div', 'warn', 'Dieser Browser speichert hier leider nichts. Du kannst trotzdem spielen. Sichere deinen Spielstand vor dem Schließen als Datei.')))];
+      el('div', 'panel set', el('h2', '', 'Namen'), row('Spieler 1', '', nameField('name')), row('Spieler 2', '', nameField('name2')), el('h2', '', 'Spielstand'), el('p', 'ver', ((typeof Probe !== 'undefined' ? Probe.ref : Save.ok) ? 'Alles wird automatisch gespeichert. ' : '') + (Fit.ios && window.self === window.top && navigator.canShare ? 'Willst du eine Kopie aufheben oder mitnehmen? Tipp auf „Sichern“ und dann am besten auf „In Dateien sichern“.' : 'Mit einer Datei kannst du deinen Spielstand sichern oder auf ein anderes Gerät mitnehmen.')), el('div', 'btns', btn('Sichern', { cls: 'cyan', icon: 'down', is: 2.1, act: () => Main.exportFile() }), btn('Laden', { cls: 'violet', icon: 'up', is: 2.1, act: () => (Fit.touch ? Ui.loader(() => imp.click()) : imp.click()) }), btn('Löschen', { cls: 'red', icon: 'bin', is: 2.1, act: () => Ui.ask('Alles löschen?', 'Sterne, Figuren, Rekorde und Erfolge sind dann weg.', 'Behalten', 'Alles löschen', () => { Save.reset(); Main.apply(); Ui.show('settings', null, true); Ui.note('Der Spielstand wurde gelöscht.'); }) })), imp, Save.ok || (typeof Probe !== 'undefined' && Probe.ref) ? el('p', 'ver', typeof Probe !== 'undefined' ? 'Private Seite bei Claude. Ohne Werbung, ohne Käufe. Fassung ' + Probe.NR + '.' : 'Ohne Werbung, ohne Käufe, ohne Internet.' + (typeof Web !== 'undefined' ? ' Fassung ' + Web.NR + '.' : '')) : el('div', 'warn', 'Dieser Browser speichert hier leider nichts. Sichere deinen Spielstand vor dem Schließen.')))];
   },
 
   help(a) {
@@ -5840,7 +5840,7 @@ UI.hero = (c, t) => drawHero(c, heroOf(Save.data.p1), 0, 0.1, 0.72, heroState({ 
    Es wird nichts gesendet: Geladen werden nur Munchys eigene Dateien.
    ════════════════════════════════════════════════════════════════ */
 const Web = {
-  KEY: 'munchy-neon-adventure-offline', NR: '1.3', /* Nummer steht unten in den Einstellungen */
+  KEY: 'munchy-neon-adventure-offline', NR: '1.4', /* Nummer steht unten in den Einstellungen */
   init() {
     const n = navigator, sw = n.serviceWorker, w = byId('laden'); if (w) w.remove();
     if (sw && window.isSecureContext) sw.register('sw.js', { scope: './', updateViaCache: 'none' }).then(r => { this.fresh(r); return sw.ready; }).then(() => this.stored()).catch(() => {});
@@ -6083,12 +6083,12 @@ const Main = {
 
   /* ── Spielstand als Datei ── */
   exportFile() {
-    /* Zweimal schnell getippt: Das iPhone meldet „Das Teilen-Menü ist schon offen“. Das ist kein Fehler. Erst wenn es nach drei Sekunden immer noch hakt, hilft der andere Weg. */
+    /* Menü geschlossen: kein Fehler. Zweimal schnell getippt: Das iPhone meldet „Das Menü ist schon offen“, auch kein Fehler. Erst wenn es nach drei Sekunden immer noch hakt, hilft der andere Weg. */
     const text = Save.exportText(), name = 'Munchy-Spielstand', now = performance.now(), again = now - this.shareT < 3000; if (!again) this.shareT = now;
     /* Handy und Tablet: Das Teilen-Menü bietet „In Dateien sichern“, AirDrop und Nachrichten an */
     if (Fit.touch && window.self === window.top && navigator.canShare && window.File) for (const [end, type] of [['.json', 'application/json'], ['.txt', 'text/plain']]) try {
       const f = new File([text], name + end, { type }); if (!navigator.canShare({ files: [f] })) continue;
-      navigator.share({ files: [f] }).then(() => Ui.toast({ title: 'Gesichert', text: 'Heb die Datei gut auf.', snd: 'award', hold: 2300 }), e => { if (!again && (!e || e.name !== 'AbortError')) this.saveFile(text, name + '.json'); }); return;
+      navigator.share({ files: [f] }).then(() => Ui.toast({ title: 'Gesichert', text: 'Heb die Datei gut auf.', snd: 'award', hold: 2300 }), e => { if (!e || !(e.name === 'AbortError' || (again && e.name === 'InvalidStateError'))) this.saveFile(text, name + '.json'); }); return;
     } catch (e) { /* dann als Download */ }
     this.saveFile(text, name + '.json');
   },
